@@ -15,7 +15,7 @@ export default function About() {
 
       <div className="about-grid">
         <div className="about-image" data-reveal="left">
-          <img src="images/ganpati-2.jpg.jpeg" alt="Ganpati celebration" />
+          <img src="images/ganapti-9 (16).jpeg" alt="Ganpati celebration" />
           <div className="photo-caption">
             <span>🌺</span>
             <div>
