@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { useLocation, useNavigate } from 'react-router-dom'
 import { login, setToken, setCurrentUser } from '../services/auth.js'
 
 export default function Login() {
@@ -8,6 +8,8 @@ export default function Login() {
   const [error, setError] = useState('')
   const [loading, setLoading] = useState(false)
   const navigate = useNavigate()
+  const location = useLocation()
+  const redirectTo = location.state?.from?.pathname || '/'
 
   const handleSubmit = async (e) => {
     e.preventDefault()
@@ -27,7 +29,7 @@ export default function Login() {
       if (data?.currentUser) {
         setCurrentUser(data.currentUser)
       }
-      navigate('/')
+      navigate(redirectTo, { replace: true })
     } catch (err) {
       setError(err.message || 'Login failed. Please try again.')
     } finally {
